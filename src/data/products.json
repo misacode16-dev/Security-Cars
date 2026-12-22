@@ -891,7 +891,7 @@
 
 {
   "slug": "alarma-para-auto-master-metal-codigo-variable-antiasalto",
-  "name": "Alarma para Auto con Código Variable Anti-Clonación y 4 Modos Antiasalto - Master Metal",
+  "name": "Alarma para Auto Master Metal con Código Variable y 4 Modos Antiasalto",
   "category": "alarma",
   "price": 0,
   "oldPrice": 0,
@@ -980,7 +980,7 @@
 
 {
   "slug": "kit-alarma-para-auto-master-black-seguros-electricos-turbo-timer",
-  "name": "Alarma para Auto Master Black y Reconocimiento del Conductor",
+  "name": "Alarma para Auto Master Black con Seguros Eléctricos, Turbo Timer y Reconocimiento del Conductor",
   "category": "alarma",
   "price": 0,
   "oldPrice": 0,
@@ -1069,8 +1069,8 @@
 
 
 {
-  "slug": "antiasalto-para-moto-alsama-por-proximidad-paralizador-mp201",
-  "name": "Antiasalto para Moto Alsama por Proximidad - Paralizador Automático MP201",
+  "slug": "antiasalto-para-moto-alsama-por-proximidad",
+  "name": "Antiasalto para Moto Alsama por Proximidad",
   "category": "antiasalto",
   "price": 0,
   "oldPrice": 0,

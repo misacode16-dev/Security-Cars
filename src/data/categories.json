@@ -1,13 +1,13 @@
 [
-  { "slug": "alarma", "name": "Alarmas para auto"},
-  { "slug": "antiasalto", "name": "Antiasalto para auto"},
-  { "slug": "luces", "name": "Focos para Autos"},
-  { "slug": "gps", "name": "GPS para auto"},
-  { "slug": "camara-de-retroceso", "name": "Cámaras de Retroceso"},
-  { "slug": "insonorizante", "name": "Insonorizante para auto"},
-  { "slug": "alzavidrios", "name": "Alzavidrios para auto"},
-  { "slug": "pestillos", "name": "Pestillos electricos para auto"},
-  { "slug": "autoradios", "name": "Radios para auto"},
-  { "slug": "dashcam", "name": "Dashcams para auto"},
-  { "slug": "accesorios", "name": "Accesorios para auto"}
+  { "slug": "alarma", "name": "Alarmas para auto", "description": "Alarmas para auto con seguros eléctricos, bloqueo de motor, función pánico y antiasalto. Instalación incluida en La Molina, Lima. Envíos a todo el Perú." },
+  { "slug": "antiasalto", "name": "Antiasalto para auto", "description": "Sistemas antiasalto para auto, camioneta y moto: por proximidad y con corte de corriente. Protege tu vehículo, con instalación en Lima y envíos al Perú." },
+  { "slug": "luces", "name": "Focos para Autos", "description": "Focos LED y kits de xenón HID para auto y camioneta: más luz y mejor visibilidad de noche. Te los instalamos en Lima. Envíos a todo el Perú." },
+  { "slug": "gps", "name": "GPS para auto", "description": "GPS para auto con rastreo en tiempo real y corte de motor remoto. Instalación profesional en Lima y envíos a todo el Perú. Consulta por WhatsApp." },
+  { "slug": "camara-de-retroceso", "name": "Cámaras de Retroceso", "description": "Cámaras y sensores de retroceso, kits con pantalla y espejos con cámara para estacionar sin golpes. Instalación incluida en Lima. Envíos al Perú." },
+  { "slug": "insonorizante", "name": "Insonorizante para auto", "description": "Insonorizante para auto: reduce el ruido del motor y de la pista y gana confort al manejar. Instalación en La Molina, Lima. Envíos a todo el Perú." },
+  { "slug": "alzavidrios", "name": "Alzavidrios para auto", "description": "Alzavidrios eléctricos y módulos automáticos que suben las 4 ventanas con la alarma. Instalación en Lima y envíos a todo el Perú." },
+  { "slug": "pestillos", "name": "Pestillos eléctricos para auto", "description": "Pestillos eléctricos y cierre centralizado para auto: seguros automáticos y más comodidad. Instalación profesional en Lima. Envíos a todo el Perú." },
+  { "slug": "autoradios", "name": "Radios para auto", "description": "Radios para auto con Bluetooth, USB y salidas RCA, algunas con pantalla multicolor. Instalación en La Molina, Lima y envíos a todo el Perú." },
+  { "slug": "dashcam", "name": "Dashcams para auto", "description": "Dashcams para auto Full HD con cámara frontal, interior y trasera, algunas con WiFi y app. Instalación en Lima y envíos a todo el Perú." },
+  { "slug": "accesorios", "name": "Accesorios para auto", "description": "Accesorios para auto y camioneta: seguridad, confort y tecnología. Te los instalamos en La Molina, Lima. Envíos a todo el Perú." }
 ]

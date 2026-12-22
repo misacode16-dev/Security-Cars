@@ -7,7 +7,7 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
     site: "https://security-cars.com",
 
-    trailingSlash: "ignore",  //always
+    trailingSlash: "never", 
 
 
     integrations: [

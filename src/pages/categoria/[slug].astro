@@ -34,7 +34,7 @@ const categorySchemas = generateCategorySchemas(category, categoryProducts);
 
 <Layout
   title={`${category.name} | Security Cars`}
-  description={`Encuentra ${category.name} al mejor precio. [Descripción SEO de la categoría]`}
+  description={category.description || `Encuentra ${category.name} en Security Cars, con instalación incluida en Lima.`}
   url={fullUrl}
   structuredData={categorySchemas}
 >

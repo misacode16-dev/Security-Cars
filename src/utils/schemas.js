@@ -361,12 +361,11 @@ const productImages = getAllFullImages(product).map(toAbsolute).filter(Boolean);
   // ----- Breadcrumb -----
   const breadcrumbItems = [
     { "@type": "ListItem", position: 1, name: "Inicio", item: DOMAIN },
-    { "@type": "ListItem", position: 2, name: "Tienda", item: `${DOMAIN}/tienda` },
   ];
   if (category && categoryName) {
     breadcrumbItems.push({
       "@type": "ListItem",
-      position: 3,
+      position: 2,
       name: categoryName,
       item: `${DOMAIN}/categoria/${category}`,
     });
@@ -442,46 +441,4 @@ export function generateCategorySchemas(category, categoryProducts) {
   };
 
   return [itemListSchema, webpageSchema, breadcrumbSchema];
-}
-
-// ============================================================
-// generateStoreSchemas — listado general (/tienda)
-// Genera: CollectionPage + Breadcrumb (sin ItemList completo,
-// porque el catálogo entero puede ser grande; Google ya lo indexa
-// vía los Product de cada ficha individual).
-// ============================================================
-export function generateStoreSchemas() {
-  const url = `${DOMAIN}/tienda`;
-
-  // Misma imagen de marca que la home.
-  // Recuerda usar la MISMA URL en <meta property="og:image"> de esta página.
-  const primaryImage = buildImageObject(BRAND_IMAGES.og, {
-    width: 1200,
-    height: 630,
-  });
-
-  const webpageSchema = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "@id": `${url}/#webpage`,
-    url,
-    name: "Tienda",
-    description: "Explora el catálogo completo de Security Cars: alarmas, antiasalto, GPS, cámaras de retroceso, sensores de estacionamiento, dashcams, insonorizantes, elevavidrios y más. Todos los productos con instalación profesional incluida en Lima.",
-    inLanguage: "es-PE",
-    isPartOf: ref(`${DOMAIN}/#website`),
-    ...(primaryImage && { primaryImageOfPage: primaryImage }),
-    breadcrumb: ref(`${url}/#breadcrumb`),
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "@id": `${url}/#breadcrumb`,
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Inicio", item: DOMAIN },
-      { "@type": "ListItem", position: 2, name: "Tienda", item: url },
-    ],
-  };
-
-  return [webpageSchema, breadcrumbSchema];
 }
