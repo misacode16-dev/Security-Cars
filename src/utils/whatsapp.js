@@ -9,7 +9,7 @@ export const WHATSAPP_NUMBER = "51934306764"; // sin +, sin espacios
 export const SITE_URL = "https://security-cars.com";
 
 function productUrl(slug) {
-  return `${SITE_URL}/tienda/${slug}`;
+  return `${SITE_URL}/tienda/${slug}/`;
 }
 
 /**

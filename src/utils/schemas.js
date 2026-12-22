@@ -1,5 +1,4 @@
 // src/utils/schemas.js
-// ⚠️ Sin barra al final en DOMAIN — afecta todos los @id y URLs generados
 
 import { getCoverImage, getAllFullImages } from "./product-images.js";
 
@@ -120,7 +119,7 @@ export function getLocalBusinessSchema() {
     "@id": `${DOMAIN}/#localbusiness`,
     name: BUSINESS.name,
     description: "Security Cars es una tienda de accesorios y seguridad vehicular ubicada en La Molina, Lima. Vendemos e instalamos alarmas para auto, GPS 4G con corte de motor remoto, cámaras de retroceso, sensores de estacionamiento, dashcams, insonorizantes, focos LED y más. Cada producto que compras lo instalamos nosotros mismos, para que salgas manejando sin complicarte. Atendemos autos, camionetas y motos, y realizamos envíos a todo el Perú.",
-    url: DOMAIN,
+    url: `${DOMAIN}/`,
     telephone: BUSINESS.telephone,
     // ...(BUSINESS.email && { email: BUSINESS.email }),
 
@@ -167,7 +166,7 @@ export function getWebSiteSchema() {
     "@type": "WebSite",
     "@id": `${DOMAIN}/#website`,
     name: BUSINESS.name,
-    url: DOMAIN,
+    url: `${DOMAIN}/`,
     inLanguage: "es-PE",
     description: "Tienda online de Security Cars: compra alarmas para auto, GPS, cámaras de retroceso, sensores, dashcams, insonorizantes y focos LED para tu vehículo. Cada producto incluye instalación profesional. Consulta por WhatsApp, compra online y recibe en Lima o a todo el Perú.",
     publisher: ref(`${DOMAIN}/#localbusiness`),
@@ -187,7 +186,7 @@ export function getHomePageSchema() {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "@id": `${DOMAIN}/#webpage`,
-    url: DOMAIN,
+    url: `${DOMAIN}/`,
     name: "Security Cars | Alarmas, GPS y Accesorios para Auto con Instalación",
     description: "En Security Cars encuentras alarmas para auto, antiasalto por proximidad, GPS con corte de motor remoto, cámaras de retroceso, dashcams, sensores de estacionamiento, insonorizantes y focos LED. Instalamos todo lo que compras en tu auto o camioneta. Envíos a Lima y todo el Perú.",
     inLanguage: "es-PE",
@@ -223,7 +222,7 @@ export function generateProductSchemas(product, categoryName) {
     variants,
   } = product;
 
-  const url = `${DOMAIN}/tienda/${slug}`;
+  const url = `${DOMAIN}/tienda/${slug}/`;
   const hasVariants = Array.isArray(variants) && variants.length > 1;
 
   // Imágenes del producto "padre" (que reflejan la primera variante cuando
@@ -360,14 +359,14 @@ const productImages = getAllFullImages(product).map(toAbsolute).filter(Boolean);
 
   // ----- Breadcrumb -----
   const breadcrumbItems = [
-    { "@type": "ListItem", position: 1, name: "Inicio", item: DOMAIN },
+    { "@type": "ListItem", position: 1, name: "Inicio", item: `${DOMAIN}/` },
   ];
   if (category && categoryName) {
     breadcrumbItems.push({
       "@type": "ListItem",
       position: 2,
       name: categoryName,
-      item: `${DOMAIN}/categoria/${category}`,
+      item: `${DOMAIN}/categoria/${category}/`,
     });
   }
   breadcrumbItems.push({
@@ -393,7 +392,7 @@ const productImages = getAllFullImages(product).map(toAbsolute).filter(Boolean);
 // ============================================================
 export function generateCategorySchemas(category, categoryProducts) {
   const { slug, name, description } = category;
-  const url = `${DOMAIN}/categoria/${slug}`;
+  const url = `${DOMAIN}/categoria/${slug}/`;
 
   // Imagen de portada para la categoría:
   //   - si la categoría trae `image` propia, se usa
@@ -411,7 +410,7 @@ export function generateCategorySchemas(category, categoryProducts) {
     itemListElement: categoryProducts.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: `${DOMAIN}/tienda/${p.slug}`,
+      url: `${DOMAIN}/tienda/${p.slug}/`,
       ...(p.name && { name: p.name }),
     })),
   };
@@ -435,7 +434,7 @@ export function generateCategorySchemas(category, categoryProducts) {
     "@type": "BreadcrumbList",
     "@id": `${url}/#breadcrumb`,
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Inicio", item: DOMAIN },
+      { "@type": "ListItem", position: 1, name: "Inicio", item: `${DOMAIN}/` },
       { "@type": "ListItem", position: 2, name, item: url },
     ],
   };
