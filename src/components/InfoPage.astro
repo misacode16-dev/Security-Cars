@@ -1,0 +1,83 @@
+---
+// Plantilla de las páginas informativas (Nosotros, Contacto, Garantía, Envíos, Privacidad, Términos).
+// Si alguna página queda con textos pendientes, pásale noindex={true}.
+import Layout from '../layouts/Layout.astro';
+import { getInfoPageSchemas } from '../utils/schemas.js';
+
+const { title, description, path, eyebrow = 'Security Cars', heading, lead, noindex = false, schemaType = 'WebPage' } = Astro.props;
+
+const structuredData = getInfoPageSchemas({ type: schemaType, name: heading, description, path });
+
+const pages = [
+  { href: '/nosotros/', label: 'Nosotros' },
+  { href: '/contacto/', label: 'Contacto' },
+  { href: '/garantia/', label: 'Garantía' },
+  { href: '/envios/', label: 'Envíos' },
+  { href: '/politica-de-privacidad/', label: 'Política de privacidad' },
+  { href: '/terminos/', label: 'Términos y condiciones' },
+];
+---
+
+<Layout title={`${title} | Security Cars`} description={description} url={`https://security-cars.com${path}`} noindex={noindex} structuredData={structuredData}>
+  <main>
+    <section class="bg-[#f7f7f7] pt-[110px] pb-12 px-5 border-b border-[#ececec]">
+      <div class="max-w-[1100px] mx-auto">
+        <p class="text-[12px] font-bold uppercase tracking-[0.18em] text-[#0445ec] mb-3">{eyebrow}</p>
+        <h1 class="text-[2rem] md:text-[2.6rem] font-extrabold text-[#111] leading-[1.15] mb-4">{heading}</h1>
+        {lead && <p class="text-[16px] md:text-[17px] text-[#555] leading-relaxed max-w-[640px]">{lead}</p>}
+      </div>
+    </section>
+
+    <div class="max-w-[1100px] mx-auto px-5 py-12 grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-10 lg:gap-16">
+      <aside class="lg:sticky lg:top-24 self-start">
+        <nav aria-label="Información">
+          <ul class="flex lg:flex-col gap-1 overflow-x-auto pb-2 lg:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {pages.map((p) => (
+              <li class="shrink-0">
+                <a
+                  href={p.href}
+                  aria-current={p.href === path ? 'page' : undefined}
+                  class:list={[
+                    'block whitespace-nowrap text-[14px] px-4 py-2 rounded-md lg:rounded-none lg:border-l-2 transition-colors',
+                    p.href === path
+                      ? 'font-bold text-[#0445ec] bg-[#eef2ff] lg:bg-transparent lg:border-[#0445ec]'
+                      : 'text-[#555] hover:text-[#111] lg:border-[#e6e6e6] hover:lg:border-[#bbb]',
+                  ]}
+                >{p.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
+
+      <div class="info-prose min-w-0">
+        <slot />
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style is:global>
+  .info-prose h2 { font-size: 1.35rem; font-weight: 800; color: #111; margin: 2.4rem 0 0.8rem; line-height: 1.25; }
+  .info-prose h2:first-child { margin-top: 0; }
+  .info-prose p { color: #444; line-height: 1.75; margin-bottom: 1rem; font-size: 15.5px; }
+  .info-prose ul.list { list-style: none; padding: 0; margin: 0 0 1rem; }
+  .info-prose ul.list li { position: relative; padding-left: 1.4rem; margin-bottom: 0.55rem; color: #444; line-height: 1.7; font-size: 15.5px; }
+  .info-prose ul.list li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 7px; height: 7px; border-radius: 50%; background: #0445ec; }
+  .info-prose a.link { color: #0445ec; font-weight: 600; }
+  .info-prose a.link:hover { text-decoration: underline; }
+  .info-prose .card-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin: 0 0 1.5rem; }
+  .info-prose .card { background: #f7f7f7; border: 1px solid #ececec; border-radius: 14px; padding: 1.4rem; }
+  .info-prose .card .icon { width: 42px; height: 42px; border-radius: 10px; background: #eef2ff; color: #0445ec; display: flex; align-items: center; justify-content: center; margin-bottom: 0.9rem; }
+  .info-prose .card h3 { font-size: 1rem; font-weight: 800; color: #111; margin-bottom: 0.35rem; }
+  .info-prose .card p { font-size: 14px; margin: 0; color: #555; line-height: 1.6; }
+  .info-prose .btn { display: inline-flex; align-items: center; gap: 0.5rem; background: #0445ec; color: #fff; font-weight: 700; font-size: 14px; padding: 0.7rem 1.3rem; border-radius: 999px; transition: background .2s; }
+  .info-prose .btn:hover { background: #0336bd; }
+  .info-prose .btn.ghost { background: #fff; color: #0445ec; border: 1px solid #cfd8f6; }
+  .info-prose .btn.ghost:hover { background: #eef2ff; }
+  .info-prose .callout { background: #eef2ff; border-radius: 14px; padding: 1.4rem 1.5rem; margin: 0 0 1.5rem; }
+  .info-prose .callout .big { font-size: 2.4rem; font-weight: 800; color: #0445ec; line-height: 1; }
+  .info-prose .callout p { margin: 0.4rem 0 0; }
+  .info-prose .pending { display: inline; background: #fff4cc; color: #7a5b00; border-radius: 4px; padding: 1px 6px; font-size: 13px; font-weight: 600; }
+  .info-prose .updated { font-size: 13px; color: #888; margin-bottom: 1.5rem; }
+</style>

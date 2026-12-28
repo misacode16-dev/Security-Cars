@@ -13,7 +13,7 @@ function categoryName(slug) {
 // No hace falta marcar productos a mano: se baraja TODO el catálogo al
 // momento del build (Fisher-Yates) y se toman los primeros LIMIT. El orden
 // final que ve cada visitante se vuelve a barajar en el navegador al cargar
-// la página (ver el <script> más abajo), así nunca se ve siempre igual.
+// la página (ver el bloque de script más abajo), así nunca se ve siempre igual.
 function shuffle(array) {
   const copy = [...array];
   for (let i = copy.length - 1; i > 0; i--) {

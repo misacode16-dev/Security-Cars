@@ -1,0 +1,42 @@
+---
+import InfoPage from '../components/InfoPage.astro';
+import business from '../data/business.json';
+---
+
+<InfoPage
+  title="Términos y condiciones"
+  description="Condiciones de compra, instalación, envíos y garantía de Security Cars."
+  path="/terminos/"
+  heading="Términos y condiciones"
+  lead="Las condiciones que aplican al comprar en security-cars.com."
+>
+  <p class="updated">Última actualización: 28 de diciembre de 2026</p>
+
+  <h2>Quiénes somos</h2>
+  <p>Este sitio pertenece a {business.name}, ubicada en {business.address}. Atendemos solo previa cita.</p>
+
+  <h2>Pedidos</h2>
+  <p>Los pedidos se hacen por WhatsApp. Un pedido se considera confirmado cuando te respondemos con la disponibilidad, el total y la forma de entrega.</p>
+
+  <h2>Precios y pagos</h2>
+  <p>Los precios están en soles (S/). Podemos actualizarlos sin previo aviso; el precio aplicable es el que te confirmemos al cerrar tu pedido. Medios de pago: ver <a class="link" href="/envios/">Envíos</a>.</p>
+
+  <h2>Instalación</h2>
+  <p>La instalación es opcional. Si lo deseas, la hacemos nosotros previa cita; si prefieres, puedes comprar solo el producto para instalarlo tú o para que lo instale otra persona.</p>
+  <p>Antes de instalar, nuestro técnico revisa el estado del vehículo y te informa si detecta algo que pueda afectar el funcionamiento del equipo.</p>
+
+  <h2>Envíos</h2>
+  <p>Consulta las opciones de entrega en <a class="link" href="/envios/">Envíos y entregas</a>.</p>
+
+  <h2>Garantía</h2>
+  <p>Los productos tienen garantía según lo descrito en <a class="link" href="/garantia/">Garantía</a>.</p>
+
+  <h2>Propiedad intelectual</h2>
+  <p>Las imágenes, textos y logotipos de este sitio son de {business.name} o de sus respectivos titulares. No se pueden usar sin autorización.</p>
+
+  <h2>Ley aplicable</h2>
+  <p>Estos términos se rigen por las leyes de la República del Perú.</p>
+
+  <h2>Contacto</h2>
+  <p>Para cualquier consulta, escríbenos por <a class="link" href="/contacto/">nuestros canales de contacto</a>.</p>
+</InfoPage>

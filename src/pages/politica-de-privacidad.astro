@@ -1,0 +1,44 @@
+---
+import InfoPage from '../components/InfoPage.astro';
+import business from '../data/business.json';
+---
+
+<InfoPage
+  title="Política de privacidad"
+  description="Cómo Security Cars recopila, usa y protege los datos personales de sus clientes. No usamos cookies de seguimiento ni Google Analytics."
+  path="/politica-de-privacidad/"
+  heading="Política de privacidad"
+  lead="Explicamos qué datos recopilamos, para qué los usamos y cómo los protegemos."
+>
+  <p class="updated">Última actualización: 28 de diciembre de 2026</p>
+
+  <h2>Quiénes somos</h2>
+  <p>{business.name} opera el sitio security-cars.com. Dirección: {business.address}. Teléfono: {business.phone}.</p>
+
+  <h2>Qué datos recopilamos</h2>
+  <ul class="list">
+    <li>Los datos que nos envías al hacer un pedido o una consulta por WhatsApp, como tu nombre, tu teléfono y los datos de tu vehículo.</li>
+    <li>Este sitio no tiene formularios ni cuentas de usuario.</li>
+  </ul>
+
+  <h2>Herramientas de análisis</h2>
+  <p>No usamos Google Analytics ni otras herramientas de analítica o publicidad. Solo utilizamos Google Search Console, que nos muestra datos estadísticos sobre cómo se encuentra el sitio en Google (búsquedas y páginas), sin identificarte personalmente.</p>
+
+  <h2>Para qué usamos tus datos</h2>
+  <ul class="list">
+    <li>Atender tu consulta, cotizar y coordinar la entrega o la instalación.</li>
+    <li>Gestionar la garantía y el servicio posterior.</li>
+  </ul>
+
+  <h2>Con quién los compartimos</h2>
+  <p>No vendemos tus datos. Solo los compartimos cuando es necesario para completar tu pedido, por ejemplo con la empresa de transporte, o si la ley lo exige.</p>
+
+  <h2>Cookies</h2>
+  <p>No utilizamos cookies propias de seguimiento ni de publicidad. Tu carrito se guarda temporalmente en tu navegador y se borra al cerrar la pestaña. Algunos contenidos de terceros que mostramos, como el mapa de Google Maps, pueden usar sus propias cookies según las políticas de Google.</p>
+
+  <h2>Tus derechos</h2>
+  <p>Puedes solicitar acceso, rectificación o eliminación de tus datos personales escribiéndonos por <a class="link" href="/contacto/">nuestros canales de contacto</a>. Nos regimos por la Ley N.° 29733, Ley de Protección de Datos Personales del Perú.</p>
+
+  <h2>Cambios en esta política</h2>
+  <p>Podemos actualizar esta política. La versión vigente siempre estará en esta página.</p>
+</InfoPage>

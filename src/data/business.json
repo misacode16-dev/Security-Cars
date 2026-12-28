@@ -1,0 +1,20 @@
+{
+  "name": "Security Cars",
+  "phone": "+51 934 306 764",
+  "whatsapp": "51934306764",
+  "address": "Av. Los Fresnos 970, La Molina, Lima, Perú",
+  "mapsUrl": "https://maps.app.goo.gl/7FZW6HKHoPaaXhUA9",
+  "hours": [
+    {
+      "days": "Lunes a viernes",
+      "time": "8:40 a. m. – 6:00 p. m."
+    },
+    {
+      "days": "Sábado",
+      "time": "8:40 a. m. – 4:00 p. m."
+    }
+  ],
+  "facebook": "https://www.facebook.com/profile.php?id=100049090133607",
+  "tiktok": "https://www.tiktok.com/@securitycars",
+  "instagram": "https://www.instagram.com/securitycarsimport/"
+}

@@ -1,0 +1,42 @@
+---
+import InfoPage from '../components/InfoPage.astro';
+import { Store, Truck, MapPin } from '@lucide/astro';
+---
+
+<InfoPage
+  title="Envíos y entregas"
+  description="Envíos a Lima Metropolitana y despachos a provincia. Retiro en La Molina previa cita. Medios de pago de Security Cars."
+  path="/envios/"
+  heading="Envíos y entregas"
+  lead="Recibe tus productos en Lima o en cualquier parte del Perú, o recógelos en La Molina previa cita."
+>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon"><Store class="w-5 h-5" /></div>
+      <h3>Retiro previa cita</h3>
+      <p>Recoge tu pedido en La Molina, coordinando antes el día y la hora.</p>
+    </div>
+    <div class="card">
+      <div class="icon"><MapPin class="w-5 h-5" /></div>
+      <h3>Lima Metropolitana</h3>
+      <p>Envíos a toda la zona de Lima Metropolitana.</p>
+    </div>
+    <div class="card">
+      <div class="icon"><Truck class="w-5 h-5" /></div>
+      <h3>Provincias</h3>
+      <p>Despachos a provincia el mismo día.</p>
+    </div>
+  </div>
+
+  <h2>Cómo hacer tu pedido</h2>
+  <ul class="list">
+    <li>Elige tus productos y envía tu pedido por WhatsApp.</li>
+    <li>Te confirmamos disponibilidad, el total y la forma de entrega.</li>
+    <li>Si quieres que lo instalemos, coordinamos la cita.</li>
+  </ul>
+
+  <h2>Medios de pago</h2>
+  <p>Aceptamos tarjetas Visa y Mastercard, Yape y Plin, además de efectivo y transferencia bancaria.</p>
+
+  <p><a class="btn" href="/contacto/">Consultar mi envío</a></p>
+</InfoPage>

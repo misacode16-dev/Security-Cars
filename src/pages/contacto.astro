@@ -1,0 +1,62 @@
+---
+import InfoPage from '../components/InfoPage.astro';
+import business from '../data/business.json';
+import { MessageCircle, Phone, MapPin, Clock } from '@lucide/astro';
+
+const wa = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Hola, quisiera más información sobre sus productos.')}`;
+const tel = `tel:+${business.whatsapp}`;
+---
+
+<InfoPage
+  title="Contacto"
+  schemaType="ContactPage"
+  description="Contacta a Security Cars por WhatsApp o teléfono. Av. Los Fresnos 970, La Molina, Lima. Atención previa cita, de lunes a sábado."
+  path="/contacto/"
+  heading="Hablemos de tu auto"
+  lead="Escríbenos por WhatsApp para cotizar, resolver dudas o coordinar tu cita de instalación."
+>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon"><MessageCircle class="w-5 h-5" /></div>
+      <h3>WhatsApp</h3>
+      <p class="mb-3">La forma más rápida de atenderte.</p>
+      <a class="btn" href={wa} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+    </div>
+    <div class="card">
+      <div class="icon"><Phone class="w-5 h-5" /></div>
+      <h3>Teléfono</h3>
+      <p class="mb-3">{business.phone}</p>
+      <a class="btn ghost" href={tel}>Llamar</a>
+    </div>
+    <div class="card">
+      <div class="icon"><MapPin class="w-5 h-5" /></div>
+      <h3>Dirección</h3>
+      <p class="mb-3">{business.address}</p>
+      <a class="btn ghost" href={business.mapsUrl} target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+    </div>
+    <div class="card">
+      <div class="icon"><Clock class="w-5 h-5" /></div>
+      <h3>Horario de atención</h3>
+      {business.hours.map((h) => <p><strong>{h.days}</strong><br />{h.time}</p>)}
+    </div>
+  </div>
+
+  <h2>Atendemos previa cita</h2>
+  <p>No tenemos un local abierto al público: atendemos solo con cita. Escríbenos por WhatsApp para coordinar el día y la hora.</p>
+
+  <h2>Ubicación</h2>
+  <iframe
+    title="Ubicación de Security Cars en Google Maps"
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.1766232628065!2d-76.9440759!3d-12.1000581!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105ce617333395f%3A0x49ea2d60952c7545!2sSecurity%20Cars%20Import!5e0!3m2!1ses!2spe!4v1791844230573!5m2!1ses!2spe"
+    class="w-full h-72 rounded-2xl border border-[#ececec]"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+  ></iframe>
+
+  <h2>Síguenos</h2>
+  <p>
+    <a class="link" href={business.instagram} target="_blank" rel="noopener noreferrer">Instagram</a> ·
+    <a class="link" href={business.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a> ·
+    <a class="link" href={business.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+  </p>
+</InfoPage>

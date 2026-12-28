@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { getHomePageSchema } from '../utils/schemas.js';
+import { getHomePageSchema, getHomeReviewsSchema } from '../utils/schemas.js';
 import products from '../data/products.json';
 
 
@@ -9,6 +9,7 @@ import Features from '../Home/Features.astro';
 import PopularProducts from '../Home/PopularProducts.astro';
 import PopularCategory from '../Home/PopularCategory.astro';
 import BestSellers from '../Home/BestSellers.astro';
+import Reviews from '../Home/Reviews.astro';
 
 const homeSchema = getHomePageSchema();
 
@@ -29,10 +30,10 @@ const bestSellerProducts = shuffled.slice(5, 15);
 ---
 
 <Layout
-  title="Alarmas, GPS y Accesorios para Auto en Lima | Security Cars"
+  title="Security Cars | Alarmas, GPS y Accesorios para Auto en Lima"
   description="En Security Cars encuentras alarmas, GPS, cámaras de retroceso, insonorizantes, luces LED y mucho más para tu auto o camioneta. No solo te vendemos el producto: lo instalamos nosotros mismos, para que salgas manejando sin complicarte."
   url="https://security-cars.com/"
-  structuredData={homeSchema}
+  structuredData={[homeSchema, getHomeReviewsSchema()]}
 >
   <main>
     <PopularCategory />
@@ -40,6 +41,7 @@ const bestSellerProducts = shuffled.slice(5, 15);
     <PopularProducts products={popularProducts} />
     <Category2 />
     <BestSellers products={bestSellerProducts} />
+    <Reviews />
   </main>
 </Layout>
 

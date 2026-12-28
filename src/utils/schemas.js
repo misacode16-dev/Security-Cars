@@ -1,6 +1,7 @@
 // src/utils/schemas.js
 
 import { getCoverImage, getAllFullImages } from "./product-images.js";
+import reviews from "../data/reviews.json";
 
 const DOMAIN = "https://security-cars.com";
 
@@ -64,6 +65,7 @@ const BUSINESS = {
   sameAs: [
     "https://www.facebook.com/profile.php?id=100049090133607",
     "https://www.tiktok.com/@securitycars",
+    "https://www.instagram.com/securitycarsimport/",
   ],
 
   
@@ -440,4 +442,69 @@ export function generateCategorySchemas(category, categoryProducts) {
   };
 
   return [itemListSchema, webpageSchema, breadcrumbSchema];
+}
+
+// ============================================================
+// Reseñas de la home (solo se incluye en "/", donde son visibles)
+//
+// Reutiliza el @id del negocio para que Google lo una con el
+// AutoPartsStore global. Son reseñas reales de Google Maps.
+// OJO: Google no muestra estrellas en los resultados para reseñas
+// publicadas en el propio sitio del negocio (self-serving); este
+// marcado solo describe lo que ya se ve en la página.
+// No se incluye aggregateRating (no conocemos el total real de
+// reseñas) ni datePublished (Google solo da fechas relativas).
+// ============================================================
+export function getHomeReviewsSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": BUSINESS.type,
+    "@id": `${DOMAIN}/#localbusiness`,
+    review: reviews.filter((r) => r.home).map((r) => ({
+      "@type": "Review",
+      author: { "@type": "Person", name: r.name },
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: r.rating,
+        bestRating: 5,
+        worstRating: 1,
+      },
+      reviewBody: r.text,
+      url: r.url,
+    })),
+  };
+}
+
+// ============================================================
+// Páginas informativas (Nosotros, Contacto, Garantía, Envíos...)
+// type: "AboutPage" | "ContactPage" | "WebPage"
+// ============================================================
+export function getInfoPageSchemas({ type = "WebPage", name, description, path }) {
+  const url = `${DOMAIN}${path}`;
+
+  const page = {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    description,
+    inLanguage: "es-PE",
+    isPartOf: ref(`${DOMAIN}/#website`),
+    about: ref(`${DOMAIN}/#localbusiness`),
+    ...(type === "ContactPage" && { mainEntity: ref(`${DOMAIN}/#localbusiness`) }),
+    breadcrumb: ref(`${url}#breadcrumb`),
+  };
+
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": `${url}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: `${DOMAIN}/` },
+      { "@type": "ListItem", position: 2, name, item: url },
+    ],
+  };
+
+  return [page, breadcrumb];
 }

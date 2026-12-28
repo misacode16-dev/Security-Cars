@@ -1,0 +1,50 @@
+---
+import InfoPage from '../components/InfoPage.astro';
+import Reviews from '../Home/Reviews.astro';
+import business from '../data/business.json';
+import { Wrench, BadgeCheck, MessageCircle } from '@lucide/astro';
+---
+
+<InfoPage
+  title="Nosotros"
+  schemaType="AboutPage"
+  description="Security Cars: seguridad y accesorios para autos en La Molina, Lima. Productos probados por un técnico con 25 años de experiencia, con instalación opcional."
+  path="/nosotros/"
+  heading="Seguridad para tu auto, de la mano de un especialista"
+  lead="Somos Security Cars, en La Molina, Lima. Vendemos productos de seguridad y accesorios para autos que probamos antes de ofrecer y, si lo deseas, los instalamos nosotros mismos."
+>
+  <h2>Qué hacemos</h2>
+  <p>Vendemos alarmas, antiasalto, GPS, cámaras y sensores de retroceso, dashcams, insonorizantes, focos LED, alzavidrios, pestillos eléctricos y radios para autos, camionetas y motos. Trabajamos con marcas como Alsama, Sykker, Master y DCAR, y hacemos envíos a todo el Perú.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon"><Wrench class="w-5 h-5" /></div>
+      <h3>Instalación opcional</h3>
+      <p>Si lo deseas, lo instalamos nosotros. Si prefieres, compras solo el producto.</p>
+    </div>
+    <div class="card">
+      <div class="icon"><BadgeCheck class="w-5 h-5" /></div>
+      <h3>Productos probados</h3>
+      <p>Investigamos y probamos cada producto antes de ofrecerlo.</p>
+    </div>
+    <div class="card">
+      <div class="icon"><MessageCircle class="w-5 h-5" /></div>
+      <h3>Atención directa</h3>
+      <p>Coordinamos por WhatsApp y resolvemos tus dudas antes de comprar.</p>
+    </div>
+  </div>
+
+  <h2>Nuestra historia</h2>
+  <p>Empezamos vendiendo al por mayor productos de seguridad automotriz y accesorios para una empresa. Con el tiempo decidimos crear nuestra propia marca, Security Cars, y abrimos un local donde ofrecíamos productos y servicios.</p>
+  <p>Más adelante vimos que lo mejor era atender previa cita y en un espacio más privado, en lugar de un local abierto al público. Hoy damos a conocer nuestro trabajo sobre todo a través de las redes sociales y atendemos por WhatsApp.</p>
+
+  <h2>Quiénes somos</h2>
+  <p>Nuestro equipo es pequeño: una persona se encarga de la mayoría de los trabajos y cuenta con 25 años de experiencia en el rubro automotriz. Conoce bien los productos porque, antes de ofrecer uno, lo investiga y lo prueba para saber si realmente es una buena opción.</p>
+  <p>Cuando un vehículo necesita varios trabajos, el equipo se amplía con hasta dos personas más.</p>
+
+  <Reviews all compact />
+
+  <h2>Dónde estamos</h2>
+  <p>{business.address}. Atendemos solo previa cita: escríbenos y coordinamos el día y la hora.</p>
+  <p><a class="btn" href="/contacto/">Ver cómo contactarnos</a></p>
+</InfoPage>

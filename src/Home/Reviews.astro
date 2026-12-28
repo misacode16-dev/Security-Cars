@@ -1,0 +1,71 @@
+---
+// Reseñas reales de clientes, tomadas de Google Maps (las 4 tienen 5 estrellas).
+// Los datos están en src/data/reviews.json. home:true = se muestra en la Home (y en su schema);
+// la página Nosotros usa <Reviews all compact /> y muestra todas.
+// Para agregar otra: copia un bloque allí, pega el texto SIN modificarlo, el enlace de la reseña,
+// su puntuación real (rating) y elige un color para la inicial. No se muestran fechas porque en Google son relativas ("hace 2 meses").
+const MAPS_URL = "https://maps.app.goo.gl/7FZW6HKHoPaaXhUA9";
+
+import reviews from '../data/reviews.json';
+
+const { all = false, compact = false } = Astro.props;
+const shown = all ? reviews : reviews.filter((r) => r.home);
+const basis = compact ? 'basis-[85%] md:basis-[48%]' : 'basis-[85%] sm:basis-[46%] lg:basis-[31.5%]';
+
+const initial = (name) => name.trim().charAt(0).toUpperCase();
+---
+
+<section class:list={[compact ? "py-2" : "max-w-[1200px] mx-auto px-5 py-10"]} aria-labelledby="reviews-title">
+  <h2 id="reviews-title" class="text-[22px] font-extrabold text-brand-dark text-center">Lo que dicen nuestros clientes</h2>
+  <div class="text-center text-sm text-[#777] mt-1 mb-8">Reseñas reales de 5 estrellas en Google</div>
+
+  <div class="relative">
+    <button type="button" id="reviews-prev" aria-label="Reseñas anteriores"
+      class="hidden md:flex absolute -left-3 top-[40%] z-10 w-10 h-10 items-center justify-center rounded-full bg-white border border-[#e0e0e0] shadow-md text-[#111] hover:bg-[#f7f7f7]">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <button type="button" id="reviews-next" aria-label="Más reseñas"
+      class="hidden md:flex absolute -right-3 top-[40%] z-10 w-10 h-10 items-center justify-center rounded-full bg-white border border-[#e0e0e0] shadow-md text-[#111] hover:bg-[#f7f7f7]">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+
+    <div id="reviews-track" class="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {shown.map((r) => (
+        <figure class={`snap-start shrink-0 ${basis} flex flex-col`}>
+          <div class="relative flex-1 bg-[#f4f6fb] border border-[#e6e9f2] rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex gap-0.5 text-[#fbbc04]" role="img" aria-label="5 de 5 estrellas">
+                {[0, 1, 2, 3, 4].map(() => (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                ))}
+              </div>
+              <blockquote class="mt-3 text-[15px] leading-relaxed text-[#222]">{r.text}</blockquote>
+            </div>
+            <div class="mt-5 text-[22px] font-medium leading-none tracking-tight select-none" aria-label="Google">
+              <span class="text-[#4285f4]">G</span><span class="text-[#ea4335]">o</span><span class="text-[#fbbc04]">o</span><span class="text-[#4285f4]">g</span><span class="text-[#34a853]">l</span><span class="text-[#ea4335]">e</span>
+            </div>
+            <span class="absolute -bottom-2 left-9 w-4 h-4 bg-[#f4f6fb] border-r border-b border-[#e6e9f2] rotate-45" aria-hidden="true"></span>
+          </div>
+          <figcaption class="mt-5 pl-4 flex items-center gap-3">
+            <span class="w-11 h-11 rounded-full flex items-center justify-center text-white text-lg font-bold shrink-0" style={`background:${r.color}`} aria-hidden="true">{initial(r.name)}</span>
+            <div class="min-w-0">
+              <cite class="not-italic block text-[15px] font-bold text-brand-dark leading-tight">{r.name}</cite>
+              <a href={r.url} target="_blank" rel="noopener noreferrer" class="text-[12px] text-[#0445ec] hover:underline">Ver reseña en Google</a>
+            </div>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+
+  <div class="text-center mt-8">
+    <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" class="inline-block text-[14px] font-semibold text-[#0445ec] hover:underline">Ver todas las reseñas en Google</a>
+  </div>
+</section>
+
+<script>
+  const track = document.getElementById("reviews-track");
+  const step = () => (track.firstElementChild?.getBoundingClientRect().width ?? 300) + 20;
+  document.getElementById("reviews-prev")?.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+  document.getElementById("reviews-next")?.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+</script>
